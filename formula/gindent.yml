@@ -1,0 +1,5 @@
+summary: C code prettifier
+webpage: https://www.gnu.org/software/indent
+version: 2.2.13
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/gindent-2.2.13-freebsd-15.2-amd64.release.tar.xz
+bin-sha: fa80d33c05f38b409e83818f6cf5fb3ab91efc506d9cc1719ce6ed26ef82c625

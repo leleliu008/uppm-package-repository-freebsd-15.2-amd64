@@ -1,0 +1,5 @@
+summary: GNU implementation of the famous stream editor
+webpage: https://www.gnu.org/software/sed
+version: 4.10
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/gsed-4.10-freebsd-15.2-amd64.release.tar.xz
+bin-sha: 96d6999a124bb3b91d1ff89e6b7c1d608dc84e67d8c1cb956734b61236c64d10

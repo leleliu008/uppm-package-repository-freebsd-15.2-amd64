@@ -1,0 +1,5 @@
+summary: Convert text between DOS, UNIX, and Mac formats
+webpage: https://waterlander.net/dos2unix/
+version: 7.5.8
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/dos2unix-7.5.8-freebsd-15.2-amd64.release.tar.xz
+bin-sha: afa9d2a35ce66d354b02636a47eada3b72cb449be635268691cf2502d2826e4a

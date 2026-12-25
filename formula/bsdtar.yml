@@ -1,0 +1,5 @@
+summary: BSD tar
+webpage: https://www.libarchive.org/
+version: 3.8.12
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/bsdtar-3.8.12-freebsd-15.2-amd64.release.tar.xz
+bin-sha: 8437445ffb04acd7c561ff0ea53515cef5f6273cc483746863da94a0c1065e6b

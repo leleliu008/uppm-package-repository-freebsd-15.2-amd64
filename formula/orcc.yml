@@ -1,0 +1,5 @@
+summary: OIL(Optimized Inner Loops) Runtime Compiler
+webpage: https://gstreamer.freedesktop.org/projects/orc.html
+version: 0.4.41
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/orcc-0.4.41-freebsd-15.2-amd64.release.tar.xz
+bin-sha: 3a5cd89783bbf780dc3805eaf6c61c7e78206e010d8467a15aa7a6843c21c2ea

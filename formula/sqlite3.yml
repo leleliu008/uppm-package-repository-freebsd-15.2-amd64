@@ -1,0 +1,5 @@
+summary: A command-line tool for interacting with SQLite databases
+webpage: https://sqlite.org/
+version: 3.51.2
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/sqlite3-3.51.2-freebsd-15.2-amd64.release.tar.xz
+bin-sha: 9307a074d2a1c89a5737126ebc005fe99e337888d829c14a0f49e1e4e776c4d1

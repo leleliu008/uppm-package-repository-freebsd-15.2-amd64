@@ -1,0 +1,5 @@
+summary: A command-line tool for generating documentation from annotated programming language source files
+webpage: https://www.doxygen.nl/
+version: 1.18.0
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/doxygen-1.18.0-freebsd-15.2-amd64.release.tar.xz
+bin-sha: e1a24655c5838d85df83ba57b4c637e482a0af9f70d9ef6128ae91eb8f47ab1d

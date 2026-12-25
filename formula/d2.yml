@@ -1,0 +1,5 @@
+summary: A modern diagram scripting language that turns text to diagrams
+webpage: https://github.com/d2lang/d2
+version: 0.12.0
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/d2-0.12.0-freebsd-15.2-amd64.release.tar.xz
+bin-sha: 5ff770cfe7f2663e74dacc8c7238282c425c9de6b3ba9632b87066d5cb3fb1bb

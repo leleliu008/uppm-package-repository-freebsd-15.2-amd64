@@ -1,0 +1,5 @@
+summary: GNU grep, egrep and fgrep
+webpage: https://www.gnu.org/software/grep
+version: 3.12
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/grep-3.12-freebsd-15.2-amd64.release.tar.xz
+bin-sha: f30c6f300e497c403f91913451d10043576c02a94ec1a6ac76e6652907f54786

@@ -1,0 +1,5 @@
+summary: GNU File, Shell, and Text utilities
+webpage: https://www.gnu.org/software/coreutils
+version: 9.12
+bin-url: https://github.com/leleliu008/uppm-package-repository-freebsd-15.2-amd64/releases/download/@TAGNAME@/coreutils-9.12-freebsd-15.2-amd64.release.tar.xz
+bin-sha: 4ed05cf1a9302921508eabc65fff479fc2fb8650a815cc019d57a72da7d2f2c4
