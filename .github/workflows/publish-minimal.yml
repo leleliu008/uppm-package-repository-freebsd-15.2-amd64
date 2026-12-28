@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: '0 0 * * 1'
+    - cron: '0 0 * * 4'
 
 jobs:
 
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - run: curl -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
+      - run: curl --fail -LO https://raw.githubusercontent.com/leleliu008/ppkg/master/ppkg
       - run: chmod a+x ppkg
 
       - uses: cross-platform-actions/action@master
@@ -36,6 +36,10 @@ jobs:
 
             run ./ppkg setup --syspm
             run ./ppkg update
+
+            run ./ppkg formula-set gawk src-url https://ftp.gnu.org/gnu/gawk/gawk-5.3.2.tar.xz
+            run ./ppkg formula-set gawk src-sha f8c3486509de705192138b00ef2c00bbbdd0e84c30d5c07d23fc73a9dc4cc9cc
+
             run ./ppkg install ${{ matrix.pkg }} --static
             run ./ppkg bundle  ${{ matrix.pkg }} .tar.xz
 
@@ -45,17 +49,15 @@ jobs:
 
             PACKAGE_BIN_FILENAME="$(ls *.tar.xz)"
 
-            SHA256SUM="$(/usr/local/bin/gsha256sum "$PACKAGE_BIN_FILENAME")"
+            SHA256SUM="$(sha256sum *.tar.xz)"
 
             PACKAGE_BIN_SHA="${SHA256SUM%%' '*}"
-
-            PACKAGE_BIN_URL="https://github.com/${{ github.repository }}/releases/download/@TAGNAME@/$PACKAGE_BIN_FILENAME"
 
             cat > ${{ matrix.pkg }}.yml <<EOF
             summary: $PACKAGE_SUMMARY
             webpage: $PACKAGE_WEB_URL
             version: $PACKAGE_VERSION
-            bin-url: $PACKAGE_BIN_URL
+            bin-url: $PACKAGE_BIN_FILENAME
             bin-sha: $PACKAGE_BIN_SHA
             EOF
 
@@ -101,14 +103,32 @@ jobs:
           TAGNAME="$(date +%Y.%m.%d)"
           printf 'TAGNAME=%s\n' "$TAGNAME" >> "$GITHUB_OUTPUT"
 
-      - run: sed -i 's|@TAGNAME@|${{ steps.tagname.outputs.TAGNAME }}|' formula/*.yml
-
       - run: gh release create ${{ steps.tagname.outputs.TAGNAME }} *.tar.xz --title ${{ steps.tagname.outputs.TAGNAME }} --notes-file notes.md
 
       - run: git config --global user.name  leleliu008
       - run: git config --global user.email leleliu008@gmail.com
 
       - run: git pull --rebase=true
+
+      - run: |
+          set -ex
+
+          for f in *.yml
+          do
+            TARBALL_FILENAME="$(sed -n '/bin-url: /p' "$f" | cut -c10-)"
+
+            TARBALL_SHA_EXPECTED="$(sed -n '/bin-sha: /p' "$f" | cut -c10-)"
+            TARBALL_SHA_ACTUALLY="$(sha256sum "$TARBALL_FILENAME" | cut -d ' ' -f1)"
+
+            if [ "\TARBALL_SHA_EXPECTED" != "$TARBALL_SHA_ACTUALLY" ] ; then
+                printf 'sha256sum mismatch.\n    expect : %s\n    actual : %s\n' "$TARBALL_SHA_EXPECTED" "$TARBALL_SHA_ACTUALLY"
+                exit 1
+            fi
+
+            TARBALL_URL="https://github.com/${{ github.repository }}/releases/download/${{ steps.tagname.outputs.TAGNAME }}/$TARBALL_FILENAME"
+
+            sed -i "/bin-url: /c bin-url: $TARBALL_URL" "$f"
+          done
 
       - run: mv *.yml formula/
 
