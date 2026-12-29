@@ -120,7 +120,7 @@ jobs:
             TARBALL_SHA_EXPECTED="$(sed -n '/bin-sha: /p' "$f" | cut -c10-)"
             TARBALL_SHA_ACTUALLY="$(sha256sum "$TARBALL_FILENAME" | cut -d ' ' -f1)"
 
-            if [ "\TARBALL_SHA_EXPECTED" != "$TARBALL_SHA_ACTUALLY" ] ; then
+            if [ "$TARBALL_SHA_EXPECTED" != "$TARBALL_SHA_ACTUALLY" ] ; then
                 printf 'sha256sum mismatch.\n    expect : %s\n    actual : %s\n' "$TARBALL_SHA_EXPECTED" "$TARBALL_SHA_ACTUALLY"
                 exit 1
             fi
